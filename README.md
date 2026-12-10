@@ -22,8 +22,26 @@ A modern Android launcher built with Jetpack Compose featuring:
 > ✨ Showcases advanced gesture handling, state management, and Firebase content integration
 
 <div align="center">
-  <img src="ChatGpt-Full-Preview.png" width="200"/>
+  <img src="nextup-preview.jpg" width="200" alt="NextUp Launcher preview"/>
 </div>
+
+---
+
+### 🎨 **Icon-Theming Engine** - NextUp's backend
+👉 [**How it works, stage by stage**](https://alec-dipasquale.com/work/icon-engine.html)
+
+Every app on a user's phone gets re-rendered into a theme, including apps no icon pack has ever drawn. The engine analyzes each icon with classical computer vision, then redraws its structure in a material:
+
+<div align="center">
+  <img src="icon-pipeline.png" width="760" alt="Discord's icon going through the pipeline: source, edges, distance field, then carved gold, blueprint, neon and pixel retro themes"/>
+</div>
+
+- **Edges:** Canny edge detection traces the lines that make the logo recognizable
+- **Distance field:** a Euclidean distance transform turns that flat drawing into depth for bevels, glows and rim shading
+- **Themes:** each theme is its own effect function over the same structure, so one analysis feeds every style
+- **Delivery:** Firebase Cloud Functions, with a Firestore transaction lock so an icon + theme is only ever rendered once, a versioned cache, and on-device caching
+
+🛠 **Stack:** TypeScript · Node.js · sharp · Firebase Cloud Functions · Firestore
 
 ---
 
